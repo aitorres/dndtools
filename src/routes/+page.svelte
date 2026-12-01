@@ -2,8 +2,10 @@
 	A list of small tools and utilities for Dungeons and Dragons dungeon masters and players,
 	including a dice roller and several printable reference sheet generators, leveraging the <a
 		href="https://dnd5eapi.co"
-		title="DND 5e API">DND 5e API</a
-	>.
+		title="DND 5e API"
+	>
+		DND 5e API
+	</a>.
 </p>
 
 <div class="cards">
