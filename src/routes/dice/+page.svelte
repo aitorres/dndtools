@@ -6,10 +6,7 @@
 	let results: number[] = [];
 
 	function rollDice() {
-		results = [];
-		for (let i = 0; i < quantity; i++) {
-			results.push(Math.floor(Math.random() * selectedDice) + 1);
-		}
+		results = Array.from({ length: quantity }, () => Math.floor(Math.random() * selectedDice) + 1);
 	}
 </script>
 
@@ -40,15 +37,15 @@
 		{selectedDice}-sided dice:
 	</p>
 
-	<ul>
+	<ul class="dice-results">
 		{#each results as result, index (index)}
-			<li>
-				{result}
+			<li class="die">
+				<span class="die-number">{result}</span>
 				{#if result === selectedDice}
-					(critical success!)
+					<span class="die-status">critical success!</span>
 				{/if}
 				{#if result === 1}
-					(critical failure...)
+					<span class="die-status">critical failure...</span>
 				{/if}
 			</li>
 		{/each}

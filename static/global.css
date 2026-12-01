@@ -56,3 +56,76 @@ footer,
 .heart {
 	color: red;
 }
+
+.dice-results {
+	display: grid;
+	grid-template-columns: repeat(3, 112px);
+	justify-content: center;
+	gap: 32px 24px;
+	padding: 0;
+	margin: 32px 0;
+	list-style: none;
+}
+
+.die {
+	position: relative;
+	width: 112px;
+	height: 112px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: transparent;
+	filter: drop-shadow(0 3px 2px rgb(0 0 0 / 28%));
+	isolation: isolate;
+}
+
+.die::before,
+.die::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.die::before {
+	background: #ffcc66;
+	z-index: -2;
+}
+
+.die::after {
+	inset: 5px;
+	background: #663333;
+	z-index: -1;
+}
+
+.die-number {
+	font-size: 1.5rem;
+	font-weight: bold;
+	line-height: 1;
+}
+
+.die-status {
+	position: absolute;
+	top: calc(100% + 4px);
+	width: 112px;
+	color: #ffcc66;
+	font-size: 0.7rem;
+	line-height: 1.2;
+	text-align: center;
+}
+
+@media (max-width: 520px) {
+	.dice-results {
+		grid-template-columns: repeat(3, 88px);
+		gap: 30px 8px;
+	}
+
+	.die {
+		width: 88px;
+		height: 88px;
+	}
+
+	.die-status {
+		width: 88px;
+	}
+}
