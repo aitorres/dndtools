@@ -20,7 +20,8 @@
 		"SpeechRecognitionAlternative": "readonly",
 		"SpeechRecognitionResult": "readonly",
 		"SpeechRecognitionResultList": "readonly",
-		"TrustedParserOptions": "readonly"
+		"TrustedParserOptions": "readonly",
+		"$state": "readonly"
 	},
 	"ignorePatterns": ["build/", ".svelte-kit/", "dist/"],
 	"rules": {
