@@ -4,8 +4,8 @@
 	import jsPDF from 'jspdf';
 	import autoTable from 'jspdf-autotable';
 
-	let spells: SpellStub[] = [];
-	let selectedSpells: SpellStub[] = [];
+	let spells: SpellStub[] = $state([]);
+	let selectedSpells: SpellStub[] = $state([]);
 
 	onMount(async () => {
 		spells = await getSpells();
@@ -83,8 +83,8 @@
 			<option value={spell.index}>{spell.name}</option>
 		{/each}
 	</datalist>
-	<button type="button" on:click={addSpell}>Add Spell</button>
-	<button type="button" on:click={removeSpell}>Remove Spell</button>
+	<button type="button" onclick={addSpell}>Add Spell</button>
+	<button type="button" onclick={removeSpell}>Remove Spell</button>
 
 	<h3>Selected spells</h3>
 	{#if selectedSpells.length > 0}
@@ -98,7 +98,7 @@
 	{/if}
 
 	{#if spells.length > 0}
-		<button type="button" on:click={generatePDF}>Generate PDF</button>
+		<button type="button" onclick={generatePDF}>Generate PDF</button>
 	{/if}
 </form>
 

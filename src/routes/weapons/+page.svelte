@@ -4,8 +4,8 @@
 	import jsPDF from 'jspdf';
 	import autoTable from 'jspdf-autotable';
 
-	let weapons: WeaponStub[] = [];
-	let selectedWeapons: WeaponStub[] = [];
+	let weapons: WeaponStub[] = $state([]);
+	let selectedWeapons: WeaponStub[] = $state([]);
 
 	onMount(async () => {
 		weapons = await getWeapons();
@@ -86,8 +86,8 @@
 			<option value={weapon.index}>{weapon.name}</option>
 		{/each}
 	</datalist>
-	<button type="button" on:click={addWeapon}>Add Weapon</button>
-	<button type="button" on:click={removeWeapon}>Remove Weapon</button>
+	<button type="button" onclick={addWeapon}>Add Weapon</button>
+	<button type="button" onclick={removeWeapon}>Remove Weapon</button>
 
 	<h3>Selected weapons</h3>
 	{#if selectedWeapons.length > 0}
@@ -101,7 +101,7 @@
 	{/if}
 
 	{#if weapons.length > 0}
-		<button type="button" on:click={generatePDF}>Generate PDF</button>
+		<button type="button" onclick={generatePDF}>Generate PDF</button>
 	{/if}
 </form>
 

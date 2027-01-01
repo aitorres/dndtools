@@ -1,9 +1,9 @@
 <script lang="ts">
 	let dice = [4, 6, 8, 10, 12, 20, 100];
-	let selectedDice = 20;
-	let quantity = 1;
+	let selectedDice = $state(20);
+	let quantity = $state(1);
 
-	let results: number[] = [];
+	let results: number[] = $state([]);
 
 	function rollDice() {
 		results = Array.from({ length: quantity }, () => Math.floor(Math.random() * selectedDice) + 1);
@@ -28,7 +28,7 @@
 	<label for="quantity">Number of dice:</label>
 	<input type="number" id="quantity" name="quantity" min="1" max="100" bind:value={quantity} />
 
-	<button type="button" on:click={rollDice}>Roll</button>
+	<button type="button" onclick={rollDice}>Roll</button>
 </form>
 
 {#if results.length > 0}
